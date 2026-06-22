@@ -27,17 +27,24 @@ export default function Latency() {
   const startAnimation = () => {
     if (tlRef.current) tlRef.current.kill();
 
+    const path = pathRef.current;
+    const pulse = pulseRef.current;
+    const nodes = nodeRefs.current.filter(Boolean);
+    const texts = textRefs.current.filter(Boolean);
+
+    if (!path || !pulse || nodes.length === 0) return;
+
     const tl = gsap.timeline();
     tlRef.current = tl;
 
     // Reset initial states
-    gsap.set(pathRef.current, { strokeDashoffset: 700 });
-    gsap.set(pulseRef.current, { opacity: 0, cx: 50 });
-    gsap.set(nodeRefs.current, { scale: 0, transformOrigin: "center" });
-    gsap.set(textRefs.current, { opacity: 0, y: 15 });
+    gsap.set(path, { strokeDashoffset: 700 });
+    gsap.set(pulse, { opacity: 0, cx: 50 });
+    gsap.set(nodes, { scale: 0, transformOrigin: "center" });
+    gsap.set(texts, { opacity: 0, y: 15 });
 
     // 1. Draw horizontal timeline path
-    tl.to(pathRef.current, {
+    tl.to(path, {
       strokeDashoffset: 0,
       duration: 1.8,
       ease: "power1.inOut",
@@ -47,24 +54,28 @@ export default function Latency() {
     STAGES.forEach((stage, i) => {
       const delay = (i / (STAGES.length - 1)) * 1.8;
       
-      tl.to(nodeRefs.current[i], {
-        scale: 1,
-        duration: 0.25,
-        ease: "back.out(1.7)",
-      }, delay);
+      if (nodes[i]) {
+        tl.to(nodes[i], {
+          scale: 1,
+          duration: 0.25,
+          ease: "back.out(1.7)",
+        }, delay);
+      }
 
-      tl.to(textRefs.current[i], {
-        opacity: 1,
-        y: 0,
-        duration: 0.35,
-        ease: "power2.out",
-      }, delay + 0.1);
+      if (texts[i]) {
+        tl.to(texts[i], {
+          opacity: 1,
+          y: 0,
+          duration: 0.35,
+          ease: "power2.out",
+        }, delay + 0.1);
+      }
     });
 
     // 3. Start looping pulse dot after path is drawn
     tl.add(() => {
       gsap.fromTo(
-        pulseRef.current,
+        pulse,
         { cx: 50, opacity: 0.8 },
         {
           cx: 750,
@@ -127,7 +138,7 @@ export default function Latency() {
     <section
       id="latency"
       ref={sectionRef}
-      className="py-24 px-6 md:px-12 bg-[#040406] border-y border-[#1A1A2E] relative z-10 w-full select-none"
+      className="py-24 px-6 md:px-12 bg-transparent border-y border-[#1A1A2E] relative z-10 w-full select-none"
     >
       <div className="max-w-7xl mx-auto">
         {/* Header */}

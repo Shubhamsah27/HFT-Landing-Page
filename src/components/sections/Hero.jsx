@@ -13,7 +13,6 @@ function randomNormal(mean = 1500, stddev = 800) {
 }
 
 export default function Hero() {
-  const canvasRef = useRef(null);
   const [subText, setSubText] = useState("");
   const subTextFull = "Apex Capital executes 2.3M trades daily across 47 venues, at median latency of 23.4μs.";
   
@@ -83,186 +82,16 @@ export default function Hero() {
         setBids((prev) => prev.map((item) => ({ ...item, glow: false })));
       }, 300);
 
-      // Schedule next update at a random interval
-      timerId = setTimeout(updateOrderBook, 80 + Math.random() * 120);
+      // Schedule next update at a throttled interval to prevent scroll jank
+      timerId = setTimeout(updateOrderBook, 800 + Math.random() * 400);
     };
 
-    let timerId = setTimeout(updateOrderBook, 150);
+    let timerId = setTimeout(updateOrderBook, 800);
     return () => clearTimeout(timerId);
   }, []);
 
-  // Three.js Generative Particle Network Background
-  useEffect(() => {
-    if (typeof window === "undefined" || !window.THREE) return;
-    const THREE = window.THREE;
-
-    const width = canvasRef.current.clientWidth;
-    const height = canvasRef.current.clientHeight;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 1000);
-    camera.position.z = 250;
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas: canvasRef.current,
-      antialias: true,
-      alpha: true,
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(width, height);
-
-    // Responsive configurations
-    const isMobile = window.innerWidth < 768;
-    const particleCount = isMobile ? 200 : 800;
-    const connectionDist = 100;
-
-    // Particles Geometry
-    const positions = new Float32Array(particleCount * 3);
-    const velocities = [];
-    for (let i = 0; i < particleCount; i++) {
-      // Spread particles in a 3D box
-      positions[i * 3] = (Math.random() * 2 - 1) * 300;
-      positions[i * 3 + 1] = (Math.random() * 2 - 1) * 300;
-      positions[i * 3 + 2] = (Math.random() * 2 - 1) * 100;
-
-      // Velocities
-      velocities.push({
-        x: (Math.random() * 2 - 1) * 0.15,
-        y: (Math.random() * 2 - 1) * 0.15,
-        z: (Math.random() * 2 - 1) * 0.05,
-      });
-    }
-
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-
-    // Shader Material for Custom circular points
-    const material = new THREE.ShaderMaterial({
-      uniforms: {
-        uColor: { value: new THREE.Color("#00D4FF") },
-      },
-      vertexShader: `
-        void main() {
-          vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-          gl_Position = projectionMatrix * mvPosition;
-          gl_PointSize = 1.8 * (300.0 / -mvPosition.z);
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 uColor;
-        void main() {
-          vec2 circ = gl_PointCoord - vec2(0.5);
-          if (dot(circ, circ) > 0.25) discard;
-          gl_FragColor = vec4(uColor, 0.7);
-        }
-      `,
-      transparent: true,
-      depthTest: false,
-    });
-
-    const particles = new THREE.Points(geometry, material);
-    scene.add(particles);
-
-    // Line segments geometry (Only on Desktop)
-    let lineSegments = null;
-    let lineGeometry = null;
-    if (!isMobile) {
-      lineGeometry = new THREE.BufferGeometry();
-      const lineMaterial = new THREE.LineBasicMaterial({
-        color: 0x00d4ff,
-        transparent: true,
-        opacity: 0.1,
-      });
-      lineSegments = new THREE.LineSegments(lineGeometry, lineMaterial);
-      scene.add(lineSegments);
-    }
-
-    // Parallax mouse variables
-    let targetX = 0;
-    let targetY = 0;
-    const handleMouseMove = (e) => {
-      targetX = (e.clientX - window.innerWidth / 2) * 0.05;
-      targetY = (e.clientY - window.innerHeight / 2) * 0.05;
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-
-    // Animation loop
-    let animationFrameId;
-    const animate = () => {
-      const posAttr = geometry.attributes.position;
-      
-      // Update particle positions
-      for (let i = 0; i < particleCount; i++) {
-        posAttr.array[i * 3] += velocities[i].x;
-        posAttr.array[i * 3 + 1] += velocities[i].y;
-        posAttr.array[i * 3 + 2] += velocities[i].z;
-
-        // Boundaries check
-        if (Math.abs(posAttr.array[i * 3]) > 300) velocities[i].x *= -1;
-        if (Math.abs(posAttr.array[i * 3 + 1]) > 300) velocities[i].y *= -1;
-        if (Math.abs(posAttr.array[i * 3 + 2]) > 100) velocities[i].z *= -1;
-      }
-      posAttr.needsUpdate = true;
-
-      // Update lines dynamically (Desktop only)
-      if (!isMobile && lineGeometry) {
-        const linePos = [];
-        const arr = posAttr.array;
-        for (let i = 0; i < particleCount; i++) {
-          for (let j = i + 1; j < particleCount; j++) {
-            const dx = arr[i * 3] - arr[j * 3];
-            const dy = arr[i * 3 + 1] - arr[j * 3 + 1];
-            const dz = arr[i * 3 + 2] - arr[j * 3 + 2];
-            const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-            
-            if (dist < connectionDist) {
-              linePos.push(arr[i * 3], arr[i * 3 + 1], arr[i * 3 + 2]);
-              linePos.push(arr[j * 3], arr[j * 3 + 1], arr[j * 3 + 2]);
-            }
-          }
-        }
-        lineGeometry.setAttribute(
-          "position",
-          new THREE.Float32BufferAttribute(linePos, 3)
-        );
-      }
-
-      // Parallax smooth interpolation
-      camera.position.x += (targetX - camera.position.x) * 0.05;
-      camera.position.y += (-targetY - camera.position.y) * 0.05;
-      camera.lookAt(scene.position);
-
-      renderer.render(scene, camera);
-      animationFrameId = requestAnimationFrame(animate);
-    };
-    animate();
-
-    // Resize Handler
-    const handleResize = () => {
-      if (!canvasRef.current) return;
-      const w = canvasRef.current.clientWidth;
-      const h = canvasRef.current.clientHeight;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    };
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("resize", handleResize);
-      renderer.dispose();
-    };
-  }, []);
-
   return (
-    <section className="relative min-h-[100vh] w-full flex items-center overflow-hidden bg-[#040406] px-6 md:px-12 pt-[80px]">
-      {/* Background Canvas */}
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 w-full h-full z-0 pointer-events-none"
-      />
+    <section className="relative min-h-[100vh] w-full flex items-center overflow-hidden bg-transparent px-6 md:px-12 pt-[80px]">
 
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
         {/* Left Copy Panel */}

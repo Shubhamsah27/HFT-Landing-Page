@@ -7,6 +7,7 @@ export default function CustomCursor() {
   const cursorRef = useRef(null);
   const [cursorType, setCursorType] = useState("default"); // default, hovered, crosshair
   const [isVisible, setIsVisible] = useState(false);
+  const isVisibleRef = useRef(false);
   const [isTouchDevice, setIsTouchDevice] = useState(false);
 
   useEffect(() => {
@@ -32,7 +33,10 @@ export default function CustomCursor() {
     const yTo = gsap.quickTo(cursor, "y", { duration: 0.1, ease: "power3.out" });
 
     const handleMouseMove = (e) => {
-      if (!isVisible) setIsVisible(true);
+      if (!isVisibleRef.current) {
+        isVisibleRef.current = true;
+        setIsVisible(true);
+      }
       xTo(e.clientX);
       yTo(e.clientY);
     };
@@ -63,6 +67,7 @@ export default function CustomCursor() {
     };
 
     const handleMouseLeaveWindow = () => {
+      isVisibleRef.current = false;
       setIsVisible(false);
     };
 

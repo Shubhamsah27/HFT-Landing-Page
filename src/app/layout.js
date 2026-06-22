@@ -25,19 +25,13 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${ibmPlexMono.variable} scroll-smooth`}
+      className={`${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
     >
       <head>
         <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting.css" />
       </head>
       <body>
         {children}
-        
-        {/* Load Three.js before interactive for particle network */}
-        <Script
-          src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
-          strategy="beforeInteractive"
-        />
         
         {/* Load Splitting.js for scroll reveals */}
         <Script

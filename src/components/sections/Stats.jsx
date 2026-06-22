@@ -53,7 +53,7 @@ export default function Stats() {
 
     const interval = setInterval(() => {
       setLatency(+(23.4 + (Math.random() * 0.4 - 0.2)).toFixed(1));
-    }, 300);
+    }, 1000);
 
     return () => clearInterval(interval);
   }, [isCompleted]);
@@ -61,7 +61,7 @@ export default function Stats() {
   return (
     <section
       ref={sectionRef}
-      className="border-y border-[#1A1A2E] bg-[#0F0F1A] w-full py-12 px-6 md:px-12 select-none relative z-10"
+      className="border-y border-[#1A1A2E] bg-[#0F0F1A]/30 backdrop-blur-[2px] w-full py-12 px-6 md:px-12 select-none relative z-10"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8 divide-y lg:divide-y-0 lg:divide-x divide-[#1A1A2E]">
         {/* Stat 1 */}

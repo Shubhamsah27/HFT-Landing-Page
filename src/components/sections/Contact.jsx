@@ -19,7 +19,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-24 px-6 md:px-12 bg-[#040406] relative z-10 w-full select-none"
+      className="py-24 px-6 md:px-12 bg-transparent relative z-10 w-full select-none"
     >
       <div className="max-w-7xl mx-auto flex flex-col justify-between min-h-[500px]">
         {/* Main grid */}

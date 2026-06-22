@@ -132,7 +132,7 @@ export default function Performance() {
     <section
       id="performance"
       ref={sectionRef}
-      className="py-24 px-6 md:px-12 bg-[#040406] relative z-10 w-full select-none"
+      className="py-24 px-6 md:px-12 bg-transparent relative z-10 w-full select-none"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}

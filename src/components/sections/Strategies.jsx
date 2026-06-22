@@ -162,7 +162,7 @@ export default function Strategies() {
   return (
     <section
       id="strategies"
-      className="py-24 px-6 md:px-12 bg-[#040406] relative z-10 w-full"
+      className="py-24 px-6 md:px-12 bg-transparent relative z-10 w-full"
     >
       <div className="max-w-7xl mx-auto">
         {/* Header */}
