@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void: #040406;
+  --surface: #08080E;
+  --elevated: #0F0F1A;
+  --border: #1A1A2E;
+  --border-bright: #2A2A4A;
+  --signal: #00D4FF;
+  --signal-dim: rgba(0, 212, 255, 0.08);
+  --signal-mid: rgba(0, 212, 255, 0.15);
+  --amber: #F59E0B;
+  --amber-dim: rgba(245, 158, 11, 0.08);
+  --green: #10B981;
+  --green-dim: rgba(16, 185, 129, 0.08);
+  --red: #EF4444;
+  --red-dim: rgba(239, 68, 68, 0.08);
+  --body: #8892A4;
+  --mist: #5C6478;
+  --ivory: #E8ECF4;
+  --white: #F0F4FF;
+}
+
+/* Base Body Styling */
+body {
+  background-color: var(--void);
+  color: var(--body);
+  font-family: var(--font-ibm-plex-mono), 'IBM Plex Mono', 'JetBrains Mono', monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-bright);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--signal);
+}
+
+/* Global utility classes for fonts */
+.font-display {
+  font-family: var(--font-space-grotesk), 'Space Grotesk', 'Inter', sans-serif;
+}
+.font-mono {
+  font-family: var(--font-ibm-plex-mono), 'IBM Plex Mono', 'JetBrains Mono', monospace;
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  width: 8px;
+  height: 8px;
+  background-color: var(--signal);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background-color 0.2s, border 0.2s;
+}
+
+.custom-cursor.hovered {
+  width: 32px;
+  height: 32px;
+  background-color: transparent;
+  border: 1px solid var(--signal);
+}
+
+.custom-cursor.crosshair {
+  width: 24px;
+  height: 24px;
+  background-color: transparent;
+  border: 1px solid var(--signal);
+}
+.custom-cursor.crosshair::before,
+.custom-cursor.crosshair::after {
+  content: '';
+  position: absolute;
+  background-color: var(--signal);
+}
+.custom-cursor.crosshair::before {
+  top: 50%; left: 2px; right: 2px; height: 1px; transform: translateY(-50%);
+}
+.custom-cursor.crosshair::after {
+  left: 50%; top: 2px; bottom: 2px; width: 1px; transform: translateX(-50%);
+}
+
+/* Splitting.js styles */
+.splitting .char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: transform 0.4s cubic-bezier(0.215, 0.61, 0.355, 1), opacity 0.4s linear;
+}
+.splitting .char.animated {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hide preloader scrollbar */
+.no-scroll {
+  overflow: hidden;
+}
+
+/* Reduced motion preference overrides */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .splitting .char {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .custom-cursor {
+    display: none !important;
+  }
+}

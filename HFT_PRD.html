@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX CAPITAL — HFT Landing Page PRD</title>
+<style>
+  :root {
+    --void: #040406;
+    --surface: #08080E;
+    --elevated: #0F0F1A;
+    --border: #1A1A2E;
+    --border-bright: #2A2A4A;
+    --signal: #00D4FF;
+    --signal-dim: rgba(0,212,255,0.08);
+    --signal-mid: rgba(0,212,255,0.15);
+    --amber: #F59E0B;
+    --amber-dim: rgba(245,158,11,0.08);
+    --green: #10B981;
+    --green-dim: rgba(16,185,129,0.08);
+    --red: #EF4444;
+    --red-dim: rgba(239,68,68,0.08);
+    --body: #8892A4;
+    --mist: #5C6478;
+    --ivory: #E8ECF4;
+    --white: #F0F4FF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--void);
+    color: var(--body);
+    font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* SIDEBAR NAV */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 220px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 2rem 1.5rem;
+    z-index: 100;
+    overflow-y: auto;
+  }
+
+  .sidebar-logo {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    color: var(--signal);
+    text-transform: uppercase;
+    margin-bottom: .25rem;
+  }
+
+  .sidebar-sub {
+    font-size: .6rem;
+    color: var(--mist);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--mist);
+    text-decoration: none;
+    font-size: .7rem;
+    letter-spacing: .05em;
+    padding: .4rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: color .2s;
+  }
+
+  .sidebar a:hover { color: var(--ivory); }
+
+  .badge {
+    font-size: .55rem;
+    padding: .15rem .4rem;
+    border-radius: 2px;
+    font-weight: 700;
+    letter-spacing: .08em;
+  }
+
+  .badge-signal { background: var(--signal-dim); color: var(--signal); }
+  .badge-amber { background: var(--amber-dim); color: var(--amber); }
+  .badge-green { background: var(--green-dim); color: var(--green); }
+  .badge-red { background: var(--red-dim); color: var(--red); }
+
+  /* MAIN */
+  .main { margin-left: 220px; padding: 3rem 3.5rem; max-width: 960px; }
+
+  /* DOCUMENT HEADER */
+  .doc-header {
+    border: 1px solid var(--border-bright);
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+    position: relative;
+    background: var(--surface);
+  }
+
+  .doc-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--signal), var(--amber));
+  }
+
+  .doc-type {
+    font-size: .6rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: 1rem;
+  }
+
+  .doc-title {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: .5rem;
+    letter-spacing: -.02em;
+  }
+
+  .doc-sub {
+    font-size: .8rem;
+    color: var(--mist);
+    margin-bottom: 1.5rem;
+  }
+
+  .doc-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+  }
+
+  .meta-item label {
+    display: block;
+    font-size: .55rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--mist);
+    margin-bottom: .3rem;
+  }
+
+  .meta-item span {
+    font-size: .75rem;
+    color: var(--ivory);
+  }
+
+  /* SECTIONS */
+  section {
+    margin-bottom: 4rem;
+    scroll-margin-top: 2rem;
+  }
+
+  .section-tag {
+    font-size: .55rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: .75rem;
+  }
+
+  h2 {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: -.02em;
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+  }
+
+  h3 {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ivory);
+    letter-spacing: -.01em;
+    margin: 2rem 0 .75rem;
+  }
+
+  p { margin-bottom: 1rem; color: var(--body); font-size: .82rem; }
+
+  /* CALLOUTS */
+  .callout {
+    border: 1px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+    position: relative;
+  }
+
+  .callout::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+  }
+
+  .callout-signal { background: var(--signal-dim); border-color: rgba(0,212,255,.2); }
+  .callout-signal::before { background: var(--signal); }
+  .callout-amber { background: var(--amber-dim); border-color: rgba(245,158,11,.2); }
+  .callout-amber::before { background: var(--amber); }
+  .callout-green { background: var(--green-dim); border-color: rgba(16,185,129,.2); }
+  .callout-green::before { background: var(--green); }
+  .callout-red { background: var(--red-dim); border-color: rgba(239,68,68,.2); }
+  .callout-red::before { background: var(--red); }
+
+  .callout-title {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: .6rem;
+    color: var(--ivory);
+  }
+
+  .callout p { margin-bottom: 0; font-size: .8rem; }
+
+  /* COLOR SWATCHES */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: .75rem;
+    margin: 1.5rem 0;
+  }
+
+  .swatch {
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .swatch-color { height: 56px; }
+  .swatch-info { padding: .5rem; background: var(--surface); }
+  .swatch-name { display: block; font-size: .6rem; font-weight: 700; color: var(--ivory); letter-spacing: .05em; }
+  .swatch-hex { display: block; font-size: .55rem; color: var(--mist); margin-top: .1rem; }
+
+  /* SECTION SPECS */
+  .page-section {
+    border: 1px solid var(--border);
+    margin: 1rem 0;
+    background: var(--surface);
+  }
+
+  .ps-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .75rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--elevated);
+  }
+
+  .ps-num {
+    font-size: .6rem;
+    color: var(--signal);
+    font-weight: 700;
+    letter-spacing: .1em;
+    min-width: 28px;
+  }
+
+  .ps-name {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--white);
+    flex: 1;
+  }
+
+  .ps-body { padding: 1rem 1.25rem; }
+
+  .spec-row {
+    display: flex;
+    gap: 1rem;
+    padding: .4rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: .75rem;
+  }
+
+  .spec-row:last-child { border-bottom: none; }
+  .spec-key { color: var(--mist); min-width: 130px; flex-shrink: 0; }
+  .spec-val { color: var(--body); }
+
+  /* ANIMATION CARDS */
+  .anim-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+
+  .anim-card {
+    border: 1px solid var(--border);
+    padding: 1.25rem;
+    background: var(--surface);
+  }
+
+  .anim-label {
+    font-size: .55rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: .35rem;
+  }
+
+  .anim-title {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: .5rem;
+  }
+
+  .anim-card p { font-size: .75rem; margin-bottom: .75rem; }
+
+  .pill {
+    display: inline-block;
+    font-size: .55rem;
+    padding: .15rem .5rem;
+    border-radius: 2px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    margin-right: .3rem;
+    margin-top: .25rem;
+  }
+
+  .pill-safe { background: var(--green-dim); color: var(--green); }
+  .pill-perf { background: var(--signal-dim); color: var(--signal); }
+  .pill-wow { background: var(--amber-dim); color: var(--amber); }
+
+  /* STACK LIST */
+  .stack-list { list-style: none; }
+  .stack-list li {
+    display: flex;
+    gap: .75rem;
+    padding: .5rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: .78rem;
+  }
+
+  .stack-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--signal);
+    flex-shrink: 0;
+    margin-top: .45rem;
+  }
+
+  /* TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: .75rem;
+  }
+
+  th {
+    background: var(--elevated);
+    color: var(--mist);
+    font-size: .6rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: .6rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-bright);
+    font-weight: 400;
+  }
+
+  td {
+    padding: .55rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--body);
+    vertical-align: top;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  /* ORDER BOOK MOCK */
+  .order-book-mock {
+    background: var(--void);
+    border: 1px solid var(--border);
+    padding: 1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .7rem;
+    margin: 1rem 0;
+  }
+
+  .ob-header {
+    color: var(--mist);
+    font-size: .6rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: .5rem;
+  }
+
+  .ob-ask { color: var(--red); }
+  .ob-bid { color: var(--green); }
+  .ob-size { color: var(--mist); text-align: right; }
+
+  .ob-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: .15rem 0;
+  }
+
+  .ob-spread {
+    text-align: center;
+    color: var(--amber);
+    font-size: .6rem;
+    padding: .25rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: .25rem 0;
+  }
+
+  /* CODE */
+  code {
+    background: var(--elevated);
+    color: var(--signal);
+    padding: .15rem .4rem;
+    font-size: .75rem;
+    border: 1px solid var(--border);
+  }
+
+  .code-block {
+    background: var(--elevated);
+    border: 1px solid var(--border);
+    padding: 1.25rem;
+    margin: 1rem 0;
+    font-size: .75rem;
+    white-space: pre;
+    overflow-x: auto;
+    color: var(--body);
+  }
+
+  /* TICK */
+  .ticker-mock {
+    background: var(--void);
+    border: 1px solid var(--border);
+    padding: .75rem 1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .7rem;
+    display: flex;
+    gap: 2rem;
+    overflow: hidden;
+    margin: 1rem 0;
+  }
+
+  .tick-item { display: flex; gap: .5rem; align-items: baseline; }
+  .tick-sym { color: var(--ivory); font-weight: 700; }
+  .tick-price { color: var(--white); }
+  .tick-up { color: var(--green); }
+  .tick-down { color: var(--red); }
+
+  /* SECTION DIVIDER */
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 3rem 0;
+  }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    gap: .75rem;
+    padding: .45rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: .75rem;
+    color: var(--body);
+  }
+
+  .check-box {
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--border-bright);
+    flex-shrink: 0;
+    margin-top: .15rem;
+  }
+
+  /* PROMPT BLOCK */
+  .prompt-block {
+    background: var(--void);
+    border: 1px solid var(--signal);
+    border-left: 3px solid var(--signal);
+    padding: 1.5rem;
+    font-size: .75rem;
+    line-height: 1.8;
+    color: var(--body);
+    margin: 1rem 0;
+  }
+
+  .prompt-block p { margin-bottom: .5rem; font-size: .75rem; }
+
+  /* FOOTER */
+  .doc-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    margin-top: 4rem;
+    font-size: .65rem;
+    color: var(--mist);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* LATENCY VIZ MOCK */
+  .latency-mock {
+    background: var(--void);
+    border: 1px solid var(--border);
+    padding: 1.25rem;
+    margin: 1rem 0;
+  }
+
+  .lat-row {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: .5rem;
+    font-size: .7rem;
+  }
+
+  .lat-label { color: var(--mist); min-width: 90px; font-size: .65rem; }
+  .lat-bar {
+    height: 3px;
+    background: var(--signal);
+    position: relative;
+    opacity: .8;
+  }
+
+  .lat-bar::after {
+    content: '';
+    position: absolute;
+    right: 0; top: -2px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--signal);
+  }
+
+  .lat-val { color: var(--signal); font-size: .65rem; min-width: 70px; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">Apex Capital</div>
+  <div class="sidebar-sub">HFT Landing Page PRD</div>
+  <a href="#vision">Vision & Positioning</a>
+  <a href="#competitive">Competitive Edge</a>
+  <a href="#identity">Visual Identity <span class="badge badge-signal">LOCKED</span></a>
+  <a href="#typography">Typography</a>
+  <a href="#sections">Page Sections <span class="badge badge-amber">8</span></a>
+  <a href="#animations">Animations <span class="badge badge-signal">LOCKED</span></a>
+  <a href="#interactions">Interactions</a>
+  <a href="#stack">Tech Stack</a>
+  <a href="#mcp">MCP Workflow</a>
+  <a href="#ralfloop">Ralf Loop</a>
+  <a href="#firstprompt">First Prompt <span class="badge badge-green">COPY</span></a>
+  <a href="#performance">Performance</a>
+  <a href="#roadmap">Build Roadmap</a>
+  <a href="#checklist">Pre-Launch</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- DOC HEADER -->
+  <div class="doc-header">
+    <div class="doc-type">Product Requirements Document · v1.1 · Trimmed Scope · Locked</div>
+    <div class="doc-title">Apex Capital</div>
+    <div class="doc-sub">High-Frequency Trading firm landing page — portfolio showcase project</div>
+    <div class="doc-meta">
+      <div class="meta-item"><label>Stack</label><span>Next.js 14 + GSAP + Three.js</span></div>
+      <div class="meta-item"><label>Palette</label><span>Signal & Void</span></div>
+      <div class="meta-item"><label>Sections</label><span>8</span></div>
+      <div class="meta-item"><label>Build tool</label><span>Antigravity</span></div>
+    </div>
+  </div>
+
+  <!-- VISION -->
+  <section id="vision">
+    <div class="section-tag">01 — Vision</div>
+    <h2>What this site is and why it wins</h2>
+
+    <p>Apex Capital is a fictional HFT firm. The landing page's single job is to make someone who understands markets feel that this firm operates at a level above everyone else — through precision, speed, and the discipline to not say more than necessary.</p>
+
+    <p>The design reference pool is Jane Street, Citadel Securities, Virtu Financial, Hudson River Trading, and Two Sigma. None of them run flashy sites. All of them communicate the same thing through restraint: we don't need to sell you. The Apex site leans into that register while adding one thing those sites don't have — a live data surface as the hero that makes the speed and scale of HFT viscerally visible.</p>
+
+    <div class="callout callout-signal">
+      <div class="callout-title">The one idea everything else serves</div>
+      <p>A firm that executes 2.3 million trades per day in 23 microseconds doesn't need marketing copy. It needs a demonstration. The hero is that demonstration: a live-simulated order book with real bid/ask levels updating in real-time, a P&L counter running continuously, and a latency figure that doesn't stop ticking. The visitor understands the firm before they read a single line of copy.</p>
+    </div>
+
+    <div class="callout callout-amber">
+      <div class="callout-title">What this portfolio piece proves to an evaluator</div>
+      <p>That you understand data-dense interface design, can work in a completely different visual register from a luxury interior site, know how to make a terminal interface beautiful, and can build real-time simulated data displays — WebSocket simulation, live DOM mutation, smooth counter animation — without reaching for a pre-built widget. Different domain, different technical vocabulary, same level of craft.</p>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- COMPETITIVE -->
+  <section id="competitive">
+    <div class="section-tag">02 — Competitive Positioning</div>
+    <h2>What Jane Street, Citadel, and Virtu all avoid doing</h2>
+
+    <p>Every major HFT firm's site is either a static corporate brochure (Jane Street) or a bold marketing site with no data on it (Jump Trading). None of them show the actual work — what the firm's product looks like in real time. Apex does.</p>
+
+    <table>
+      <thead><tr><th>Firm</th><th>Approach</th><th>What Apex has that they don't</th></tr></thead>
+      <tbody>
+        <tr><td>Jane Street</td><td>Extremely minimal — mostly a careers page with a few principles. No data visible anywhere.</td><td>Live order book, P&L counter, latency display</td></tr>
+        <tr><td>Citadel Securities</td><td>Bold, blue, lots of marketing copy about "liquidity." Looks like a bank.</td><td>No marketing fluff — the numbers do the talking</td></tr>
+        <tr><td>Virtu Financial</td><td>Metrics on the homepage (trades, markets) but static numbers on a plain layout.</td><td>Animated, live-simulated, viscerally alive metrics</td></tr>
+        <tr><td>HRT</td><td>Engineering-forward, text-heavy, monospace aesthetic but no interactivity.</td><td>Scroll-triggered animations, interactive strategy cards</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- IDENTITY -->
+  <section id="identity">
+    <div class="section-tag">03 — Visual Identity · Locked</div>
+    <h2>Palette: "Signal & Void"</h2>
+
+    <p>Near-black background with electric cyan as the primary signal color. Amber for warning/highlight states. Green and red exclusively for P&L and order flow. The aesthetic register is: a professional Bloomberg terminal designed by someone who has also worked at a luxury studio. Not generic "dark mode tech." Not a recreation of an actual terminal. Something in between.</p>
+
+    <div class="color-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#040406"></div>
+        <div class="swatch-info"><span class="swatch-name">Void</span><span class="swatch-hex">#040406</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#08080E"></div>
+        <div class="swatch-info"><span class="swatch-name">Surface</span><span class="swatch-hex">#08080E</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#0F0F1A"></div>
+        <div class="swatch-info"><span class="swatch-name">Elevated</span><span class="swatch-hex">#0F0F1A</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#00D4FF"></div>
+        <div class="swatch-info"><span class="swatch-name">Signal</span><span class="swatch-hex">#00D4FF</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F59E0B"></div>
+        <div class="swatch-info"><span class="swatch-name">Amber</span><span class="swatch-hex">#F59E0B</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#10B981"></div>
+        <div class="swatch-info"><span class="swatch-name">Bid/Long</span><span class="swatch-hex">#10B981</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#EF4444"></div>
+        <div class="swatch-info"><span class="swatch-name">Ask/Short</span><span class="swatch-hex">#EF4444</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#8892A4"></div>
+        <div class="swatch-info"><span class="swatch-name">Body</span><span class="swatch-hex">#8892A4</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#E8ECF4"></div>
+        <div class="swatch-info"><span class="swatch-name">Ivory</span><span class="swatch-hex">#E8ECF4</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#5C6478"></div>
+        <div class="swatch-info"><span class="swatch-name">Mist</span><span class="swatch-hex">#5C6478</span></div>
+      </div>
+    </div>
+
+    <div class="callout callout-amber">
+      <div class="callout-title">Palette discipline rules</div>
+      <p>Signal (#00D4FF) is used for: active states, CTA buttons, borders on highlighted elements, the scroll progress bar, the particle system. Amber is used for: secondary CTAs, warning states, the latency ticker. Green and red are used ONLY for bid/ask prices and positive/negative P&L — never as decorative colors. Never use both green and red in the same element. Violating this flattens the visual hierarchy that makes the data readable instantly.</p>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- TYPOGRAPHY -->
+  <section id="typography">
+    <div class="section-tag">04 — Typography</div>
+    <h2>A type system that reads like a well-calibrated instrument</h2>
+
+    <p>Two typefaces, two very different registers, never confused:</p>
+
+    <table>
+      <thead><tr><th>Role</th><th>Typeface</th><th>Usage</th><th>Weight</th></tr></thead>
+      <tbody>
+        <tr><td>Display / Headlines</td><td>Space Grotesk</td><td>All section headlines, hero headline, firm name</td><td>600–700</td></tr>
+        <tr><td>Data / Body / Labels</td><td>IBM Plex Mono</td><td>Order book, tickers, numbers, nav, body copy, all metadata</td><td>400–500</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-signal">
+      <div class="callout-title">The deliberate friction between these two faces</div>
+      <p>Space Grotesk is warm and geometric — it has personality. IBM Plex Mono is clinical, precise, built for terminals. Using them together on the same page creates the specific tension that makes the Apex brand feel right: a firm that is run by people who think in code but communicate with authority. Headlines feel human. Numbers feel machine. Both feel intentional.</p>
+    </div>
+
+    <h3>Type scale</h3>
+    <table>
+      <thead><tr><th>Name</th><th>Size</th><th>Face</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr><td>Hero</td><td>clamp(3rem, 7vw, 6rem)</td><td>Space Grotesk 700</td><td>Hero headline only</td></tr>
+        <tr><td>Section Title</td><td>2rem</td><td>Space Grotesk 600</td><td>All h2 section headlines</td></tr>
+        <tr><td>Card Title</td><td>1.1rem</td><td>Space Grotesk 600</td><td>Strategy card headlines</td></tr>
+        <tr><td>Data Large</td><td>2.5rem</td><td>IBM Plex Mono 700</td><td>Stats counters, P&L figure</td></tr>
+        <tr><td>Data Medium</td><td>1rem</td><td>IBM Plex Mono 500</td><td>Order book prices</td></tr>
+        <tr><td>Body</td><td>0.875rem</td><td>IBM Plex Mono 400</td><td>All descriptive copy</td></tr>
+        <tr><td>Label</td><td>0.6rem</td><td>IBM Plex Mono 500</td><td>Section tags, eyebrows, metadata. ALL CAPS. letter-spacing: .2em</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- PAGE SECTIONS -->
+  <section id="sections">
+    <div class="section-tag">05 — Page Architecture</div>
+    <h2>8 sections that build a complete argument</h2>
+
+    <p>The page reads as a brief: we are fast, we are disciplined, here is proof. Every section either extends or proves the prior one — nothing left in is filler.</p>
+
+    <div class="callout callout-amber">
+      <div class="callout-title">Trimmed from 12 to 8 — what got cut and why</div>
+      <p><strong>Technology</strong> — the one section that needed the GSAP horizontal-pin mechanism, the exact pattern that caused repeated grief on Aurum's Process section. Avoiding that failure mode entirely was the point of choosing this build. <strong>Venue Map</strong> — reuses the identical SVG stroke-dashoffset technique already demonstrated in Latency Visualizer, just on different data. Building the same trick twice doesn't add craft, just hours. <strong>Team</strong> and <strong>Careers</strong> — fictional bios and job listings are copywriting, not engineering, and this page is judged on what got built, not who supposedly works there.</p>
+    </div>
+
+    <div class="page-section">
+      <div class="ps-header"><span class="ps-num">S01</span><span class="ps-name">Preloader</span><span class="badge badge-signal">CRITICAL</span></div>
+      <div class="ps-body">
+        <div class="spec-row"><span class="spec-key">Duration</span><span class="spec-val">1.8 seconds max. HFT firms move fast — a preloader that drags feels like irony.</span></div>
+        <div class="spec-row"><span class="spec-key">Visual</span><span class="spec-val">Pure void background. Center: "APEX" in Space Grotesk 700, white, letterforms drawing in stroke-by-stroke via SVG animation. Below it: a single loading bar — 1px tall, Signal blue, filling left to right. Loading percentage counter in IBM Plex Mono to the right of the bar. Nothing else.</span></div>
+        <div class="spec-row"><span class="spec-key">Exit</span><span class="spec-val">Bar completes → "APEX" flashes once at full opacity → entire preloader fades out in 0.3s → Hero enters. No slide transition.</span></div>
+        <div class="spec-row"><span class="spec-key">Note</span><span class="spec-val">DO NOT use a binary/hex count-up effect — it's overused in "hacker aesthetic" pages and reads as a cliché. The SVG stroke-draw is cleaner and more distinctive.</span></div>
+      </div>
+    </div>
+
+    <div class="page-section">
+      <div class="ps-header"><span class="ps-num">S02</span><span class="ps-name">Navigation</span></div>
+      <div class="ps-body">
+        <div class="spec-row"><span class="spec-key">Layout</span><span class="spec-val">Full-width fixed. Left: APEX · CAPITAL wordmark in IBM Plex Mono 500, letter-spacing .3em. Right: nav links in IBM Plex Mono 400 .6rem, ALL CAPS, .2em spacing — STRATEGIES · PERFORMANCE · LATENCY. Far right: "ENQUIRE" button, Signal border, no fill, Signal text.</span></div>
+        <div class="spec-row"><span class="spec-key">Scroll state</span><span class="spec-val">At load: transparent. After 80px scroll: background transitions to rgba(4,4,6,0.92) with blur(12px) backdrop-filter. Bottom border: 1px Signal at 20% opacity.</span></div>
+        <div class="spec-row"><span class="spec-key">Active indicator</span><span class="spec-val">1px Signal underline below active nav link, slides between links on hover (no jump — CSS transition on left + width).</span></div>
+        <div class="spec-row"><span class="spec-key">Mobile</span><span class="spec-val">Hamburger → full-screen overlay, same void background, links in Space Grotesk 600 2rem stacked vertically.</span></div>
+      </div>
+    </div>
+
+    <div class="page-section">
+      <div class="ps-header"><span class="ps-num">S03</span><span class="ps-name">Hero</span><span class="badge badge-amber">SIGNATURE MOMENT</span></div>
+      <div class="ps-body">
+        <div class="spec-row"><span class="spec-key">Layout</span><span class="spec-val">100vh. Left ~55%: headline + sub + CTAs. Right ~45%: live simulated order book panel. Background: Three.js particle network (see §06, Animation 1).</span></div>
+        <div class="spec-row"><span class="spec-key">Headline</span><span class="spec-val">"We trade at the speed of light." Space Grotesk 700, clamp 3–6rem, white. No animation needed on the words — the order book beside it is already animated.</span></div>
+        <div class="spec-row"><span class="spec-key">Sub</span><span class="spec-val">"Apex Capital executes 2.3M trades daily across 47 venues, at median latency of 23.4μs." IBM Plex Mono 400, .85rem, --body color. Typewriter animation, character-by-character, starts 0.5s after preloader exits.</span></div>
+        <div class="spec-row"><span class="spec-key">CTAs</span><span class="spec-val">Primary: "VIEW STRATEGIES" — Signal border + fill. Secondary: "SEE THE LATENCY →" — text-only, Signal color, underline on hover.</span></div>
+        <div class="spec-row"><span class="spec-key">Order Book Panel</span><span class="spec-val">See mock below. This is the hero's real visual — the panel IS the proof. Thin Signal border, surface background, live-simulating every 80–200ms via setInterval.</span></div>
+        <div class="spec-row"><span class="spec-key">Scroll cue</span><span class="spec-val">Bottom center: "SCROLL" in IBM Plex Mono label style + blinking cursor. No arrow icon — the underscore blink is enough.</span></div>
+      </div>
+    </div>
+
+    <div class="order-book-mock">
+      <div class="ob-header">
+        <span>PRICE (USD)</span>
+        <span style="text-align:center">TYPE</span>
+        <span class="ob-size">SIZE</span>
+      </div>
+      <div class="ob-row"><span class="ob-ask">18,247.50</span><span style="text-align:center;color:var(--mist);font-size:.6rem">ASK</span><span class="ob-size" style="color:var(--red)">1,240</span></div>
+      <div class="ob-row"><span class="ob-ask">18,246.75</span><span style="text-align:center;color:var(--mist);font-size:.6rem">ASK</span><span class="ob-size" style="color:var(--red)">880</span></div>
+      <div class="ob-row"><span class="ob-ask">18,246.25</span><span style="text-align:center;color:var(--mist);font-size:.6rem">ASK</span><span class="ob-size" style="color:var(--red)">3,105</span></div>
+      <div class="ob-spread">━ SPREAD: $0.25 ━ MID: $18,246.00 ━</div>
+      <div class="ob-row"><span class="ob-bid">18,245.75</span><span style="text-align:center;color:var(--mist);font-size:.6rem">BID</span><span class="ob-size" style="color:var(--green)">2,500</span></div>
+      <div class="ob-row"><span class="ob-bid">18,245.25</span><span style="text-align:center;color:var(--mist);font-size:.6rem">BID</span><span class="ob-size" style="color:var(--green)">940</span></div>
+      <div class="ob-row"><span class="ob-bid">18,244.50</span><span style="text-align:center;color:var(--mist);font-size:.6rem">BID</span><span class="ob-size" style="color:var(--green)">1,760</span></div>
+      <div style="border-top:1px solid var(--border);margin-top:.5rem;padding-top:.5rem;display:flex;justify-content:space-between;font-size:.6rem;color:var(--mist)">
+        <span>LATENCY: <span style="color:var(--signal)">23.4μs</span></span>
+        <span>FILLS/SEC: <span style="color:var(--amber)">2,847</span></span>
+        <span>VENUE: <span style="color:var(--mist)">CME · CBOE</span></span>
+      </div>
+    </div>
+
+    <div class="page-section">
+      <div class="ps-header"><span class="ps-num">S04</span><span class="ps-name">Stats Bar</span></div>
+      <div class="ps-body">
+        <div class="spec-row"><span class="spec-key">Layout</span><span class="spec-val">Full-width horizontal strip. 4 large stats side by side, dividers between. Background: --elevated. Top/bottom: 1px --border.</span></div>
+        <div class="spec-row"><span class="spec-key">Stats</span><span class="spec-val">2.3M TRADES/DAY · 47 VENUES · 23.4μs MEDIAN LATENCY · $4.2B DAILY NOTIONAL. All figures use CountUp.js animation on scroll-enter.</span></div>
+        <div class="spec-row"><span class="spec-key">Label color</span><span class="spec-val">Figures: --ivory, IBM Plex Mono 700 2.2rem. Labels: --mist, IBM Plex Mono 400 .6rem ALL CAPS.</span></div>
+        <div class="spec-row"><span class="spec-key">Live detail</span><span class="spec-val">The "23.4μs" stat continues to fluctuate ±0.2μs even after CountUp finishes — same setInterval simulation as the order book. Amber color. This single detail sells "live" better than any animation.</span></div>
+      </div>
+    </div>
+
+    <div class="page-section">
+      <div class="ps-header"><span class="ps-num">S05</span><span class="ps-name">Strategies</span></div>
+      <div class="ps-body">
+        <div class="spec-row"><span class="spec-key">Layout</span><span class="spec-val">2×2 grid of strategy cards. Full-width section, --void background.</span></div>
+        <div class="spec-row"><span class="spec-key">Cards</span><span class="spec-val">Four strategies: MOMENTUM CAPTURE · STATISTICAL ARBITRAGE · MARKET MAKING · OPTIONS FLOW. Each card: --surface background, Signal border on left edge (2px), strategy name in Space Grotesk 600, 2-line description, a mini live sparkline chart (Canvas 2D, simulated), and a "SHARPE: 4.2" style stat.</span></div>
+        <div class="spec-row"><span class="spec-key">Hover</span><span class="spec-val">Card scales to 1.02, Signal border-left brightens to full opacity, sparkline accelerates its update rate.</span></div>
+        <div class="spec-row"><span class="spec-key">Animation</span><span class="spec-val">Cards stagger-enter on scroll: opacity 0→1, translateY 20px→0, each card delayed +100ms from the previous.</span></div>
+        <div class="spec-row"><span class="spec-key">Important</span><span class="spec-val">Sparklines are a small Canvas2D element per card — NOT Three.js, NOT a chart library. Just a 120×40px canvas drawing a polyline from simulated data points. Simple, fast, no dependencies.</span></div>
+      </div>
+    </div>
+
+    <div class="page-section">
+      <div class="ps-header"><span class="ps-num">S06</span><span class="ps-name">Performance</span><span class="badge badge-amber">VISUAL PEAK</span></div>
+      <div class="ps-body">
+        <div class="spec-row"><span class="spec-key">Layout</span><span class="spec-val">Full-width. Left panel: large D3 P&L chart (cumulative, simulated). Right panel: key performance metrics in a clean data table.</span></div>
+        <div class="spec-row"><span class="spec-key">The Chart</span><span class="spec-val">D3.js line chart, dark background, Signal-colored line, amber fill below the line (low opacity). X-axis: months (Jan–Dec). Y-axis: cumulative return %. The line draws itself from left to right when the section scrolls into view — GSAP animates the SVG clip-path masking the line.</span></div>
+        <div class="spec-row"><span class="spec-key">Chart details</span><span class="spec-val">No grid lines — just the axes (1px --border color). Tooltip on hover: date + return %, shown in a small IBM Plex Mono tooltip. A small "SIMULATED DATA — ILLUSTRATIVE ONLY" disclaimer below the chart in .6rem --mist.</span></div>
+        <div class="spec-row"><span class="spec-key">Metrics table</span><span class="spec-val">Annual Return: +47.3% · Sharpe Ratio: 4.21 · Max Drawdown: -1.8% · Win Rate: 68.4% · Profit Factor: 2.3 · Avg Hold: 0.4s. Each figure uses CountUp on scroll-enter.</span></div>
+        <div class="spec-row"><span class="spec-key">Disclaimer</span><span class="spec-val">Full-width text below section: "Past performance is not indicative of future results. All figures are simulated for illustrative purposes only." This is non-optional — a fake HFT site showing fabricated returns without a disclaimer is a credibility risk, not just a legal one.</span></div>
+      </div>
+    </div>
+
+    <div class="page-section">
+      <div class="ps-header"><span class="ps-num">S07</span><span class="ps-name">Latency Visualizer</span><span class="badge badge-amber">CORE PITCH</span></div>
+      <div class="ps-body">
+        <div class="spec-row"><span class="spec-key">Concept</span><span class="spec-val">A section that shows the anatomy of a single trade execution — signal detection to fill — broken into micro-stages with actual timing. Visually: a horizontal timeline with labeled stages and a light-pulse traveling the path.</span></div>
+        <div class="spec-row"><span class="spec-key">Stages</span><span class="spec-val">SIGNAL DETECTED (0μs) → RISK PRE-CHECK (1.2μs) → ORDER BUILT (3.4μs) → NETWORK TX (8.1μs) → VENUE RECEIVED (18.7μs) → FILL CONFIRMED (23.4μs). Each stage label in IBM Plex Mono. Times in Signal color.</span></div>
+        <div class="spec-row"><span class="spec-key">Animation</span><span class="spec-val">On scroll-enter: the horizontal line draws from left to right via SVG stroke-dashoffset. Each stage node (small circle) pops in as the line reaches it. A Signal-colored "pulse" dot travels the line continuously after it's drawn. Loop every 2s. Pure SVG + GSAP, zero Three.js.</span></div>
+        <div class="spec-row"><span class="spec-key">Replay button</span><span class="spec-val">Small "▶ REPLAY" button below the timeline — clicking re-runs the animation from scratch. IBM Plex Mono .65rem, Signal color, no border.</span></div>
+      </div>
+    </div>
+
+    <div class="page-section">
+      <div class="ps-header"><span class="ps-num">S08</span><span class="ps-name">Contact</span></div>
+      <div class="ps-body">
+        <div class="spec-row"><span class="spec-key">Headline</span><span class="spec-val">"If you're reading this page, you're probably worth talking to." Space Grotesk 600 2rem.</span></div>
+        <div class="spec-row"><span class="spec-key">Form</span><span class="spec-val">3 fields only: Name · Email · "What brings you here?" (dropdown: Institutional Inquiry / Careers / Technology Partnership / Other). Signal-bordered inputs, void background, IBM Plex Mono. Submit: "SEND MESSAGE" — solid Signal button.</span></div>
+        <div class="spec-row"><span class="spec-key">Right panel</span><span class="spec-val">Email address, a physical location (fictional: "Equinix NY4 tower, 755 Secaucus Road, NJ"), LinkedIn. All in IBM Plex Mono label style.</span></div>
+        <div class="spec-row"><span class="spec-key">Footer</span><span class="spec-val">Single line: © 2026 Apex Capital Management LLC · All Rights Reserved · Disclaimer · Privacy. IBM Plex Mono .6rem --mist.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ANIMATIONS -->
+  <section id="animations">
+    <div class="section-tag">06 — Animation Decisions · All Locked · All Safe</div>
+    <h2>Every animated element, zero external asset dependencies</h2>
+
+    <div class="callout callout-red">
+      <div class="callout-title">⚠ The Materialisation Rule — enforced on every animation below</div>
+      <p>The Aurum Spaces materialisation sequence was a week of bugs because it depended on: (1) external GLTF models loading from Sketchfab, (2) Three.js lighting setup against those models, (3) material transitions on geometry that hadn't reliably loaded. Every animation in this PRD is fully generative — nothing loads from an external 3D model source. If an animation requires a file to exist, it's disqualified. Everything here runs from code alone.</p>
+    </div>
+
+    <h3>Animation 1 — Hero Particle Network</h3>
+    <div class="callout callout-signal">
+      <div class="callout-title">🔒 Locked: Three.js Points — zero model loading, fully generative</div>
+      <p>~800 particles rendered as <code>THREE.Points</code> with a custom <code>ShaderMaterial</code>. Each particle is a small Signal-colored dot with randomized position, size (0.5–2px), and drift speed. Particles connect with thin lines when within 120px of each other — drawn via <code>THREE.LineSegments</code> dynamically each frame. The result reads as a network/graph visualization, appropriate to the trading domain. Camera drifts slowly on mouse movement (parallax ±5°).</p>
+      <p>Why this and not anything else: it's the same particle mechanism that worked in the Aurum hero (confirmed across three test rounds), it's fully generative, and it's domain-appropriate — HFT firms literally operate on networks. On mobile: particle count drops to 200, line connections disabled.</p>
+    </div>
+
+    <h3>Animation 2 — Live Order Book Simulation</h3>
+    <div class="callout callout-signal">
+      <div class="callout-title">🔒 Locked: Pure JavaScript DOM simulation — no Three.js at all</div>
+      <p>A <code>setInterval</code> running every 80–200ms (randomized interval to feel organic, not mechanical) updates bid/ask price levels and sizes. Price levels drift by ±$0.25 per tick. Sizes regenerate from a normal distribution (mean 1500, stddev 800, floor 100). When a level changes: the DOM element gets a brief Signal glow (<code>text-shadow: 0 0 8px var(--signal)</code>, fades in 60ms, out 300ms) via a CSS class toggle. Spread label updates to reflect current bid/ask delta. Latency figure (23.4μs base) fluctuates ±0.3μs every tick.</p>
+      <p>This is plain JavaScript — no library. 30 lines of code. It will not break. It cannot fail silently. This is the most important feature on the site and it has the least complexity of anything in the build.</p>
+    </div>
+
+    <h3>Animation 3 — P&L Chart Line Draw</h3>
+    <div class="callout callout-signal">
+      <div class="callout-title">🔒 Locked: D3.js + GSAP clip-path reveal</div>
+      <p>D3 renders the SVG chart on mount (no animation yet — just draws the axes and the path). GSAP ScrollTrigger adds a <code>clipPath</code> rect that starts at x=0, width=0, and animates to full width over 1.5s with an ease-in-out curve when the section enters the viewport. The line "draws" left to right. No custom shaders, no WebGL — just SVG with a moving clip mask.</p>
+    </div>
+
+    <h3>Animation 4 — Latency Timeline SVG Draw</h3>
+    <div class="callout callout-signal">
+      <div class="callout-title">🔒 Locked: SVG stroke-dashoffset + GSAP — zero dependencies</div>
+      <p>A hand-coded SVG horizontal line with 6 circle nodes. The path starts with <code>stroke-dashoffset</code> equal to its total length. GSAP animates it to 0 when the section enters view (ScrollTrigger). Each node circle has an opacity-0 to opacity-1 GSAP tween triggered when the advancing line reaches that node's x-position. A looping "pulse" dot (<code>motionPath</code> plugin) travels the completed line every 2s. The replay button resets all tweens to their start state and plays again.</p>
+    </div>
+
+    <h3>Animation 5 — Strategy Card Sparklines</h3>
+    <div class="callout callout-signal">
+      <div class="callout-title">🔒 Locked: Canvas 2D — each card has a 120×40px canvas, redraws every 500ms</div>
+      <p>Each strategy card has a small canvas element. A 60-point data array is maintained per card. Every 500ms: drop the first point, push a new point (last value + random walk ±1%), redraw the polyline. Signal color for positive trend, red for negative. No chart library — just <code>ctx.beginPath()</code>, <code>ctx.lineTo()</code>, <code>ctx.stroke()</code>. 12 lines of code per card, cannot fail silently, looks genuinely live.</p>
+    </div>
+
+    <h3>Animation 6 — Section Scroll Reveals</h3>
+    <div class="callout callout-signal">
+      <div class="callout-title">🔒 Locked: GSAP ScrollTrigger, same as Aurum — confirmed working</div>
+      <p>Every section entry: <code>opacity: 0 → 1</code>, <code>y: 24px → 0</code>, 0.5s ease-out, triggered at 80% viewport. Card grids stagger at +80ms per card. Section headlines use Splitting.js character split (same as Aurum — confirmed working) with staggered char reveals. Nothing in this layer has any dependency other than GSAP + Splitting.js.</p>
+    </div>
+
+    <h3>Master Animation Safety Checklist</h3>
+    <table>
+      <thead><tr><th>#</th><th>Animation</th><th>Tech</th><th>External assets?</th><th>Can fail silently?</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Particle Network (Hero BG)</td><td>Three.js Points + ShaderMaterial</td><td>None — generative</td><td style="color:var(--green)">No</td></tr>
+        <tr><td>2</td><td>Order Book Simulation</td><td>Pure JS setInterval + DOM</td><td>None</td><td style="color:var(--green)">No</td></tr>
+        <tr><td>3</td><td>P&L Chart Draw</td><td>D3.js + GSAP clip-path</td><td>None — simulated data</td><td style="color:var(--green)">No</td></tr>
+        <tr><td>4</td><td>Latency Timeline</td><td>SVG stroke-dashoffset + GSAP</td><td>None — inline SVG</td><td style="color:var(--green)">No</td></tr>
+        <tr><td>5</td><td>Strategy Sparklines</td><td>Canvas 2D</td><td>None — random walk</td><td style="color:var(--green)">No</td></tr>
+        <tr><td>6</td><td>Scroll Reveals</td><td>GSAP ScrollTrigger</td><td>None</td><td style="color:var(--green)">No</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- INTERACTIONS -->
+  <section id="interactions">
+    <div class="section-tag">07 — Micro-interactions</div>
+    <h2>The details that make it feel built, not generated</h2>
+
+    <table>
+      <thead><tr><th>Element</th><th>Interaction</th></tr></thead>
+      <tbody>
+        <tr><td>Custom cursor</td><td>8px Signal dot that follows mouse with 60ms lag (GSAP quickTo). On any button hover: cursor expands to 32px ring (outline only, no fill). On order book hover: cursor shows crosshair.</td></tr>
+        <tr><td>Nav links</td><td>Signal underline slides between links — CSS transition on left + width, not opacity. Feels like a scanner, not a fade.</td></tr>
+        <tr><td>Strategy cards</td><td>Vanilla Tilt 3D hover (confirmed working in Aurum). Tilt max: 8°. Gloss layer: Signal at 5% opacity.</td></tr>
+        <tr><td>Order book rows</td><td>Row that last updated gets a 60ms Signal text-glow, then returns to normal. Size bars on right side fill proportionally to quantity (CSS width: percentage of max visible size).</td></tr>
+        <tr><td>Latency replay</td><td>Button click: all GSAP tweens reverse to start state in 0.2s, then play forward again. Replay count tracked — after 5 replays the button grays out and shows "STOP THAT."</td></tr>
+        <tr><td>Scroll progress</td><td>1px Signal line at top of viewport, filling left to right as page scrolls. Same as Aurum — confirmed working.</td></tr>
+        <tr><td>CTA button hover</td><td>Signal fill buttons: fill sweeps from left on hover (clip-path: inset(0 100% 0 0) → inset(0 0% 0 0)), text color stays white. 0.25s ease-out.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- TECH STACK -->
+  <section id="stack">
+    <div class="section-tag">08 — Technology Stack</div>
+    <h2>Library choices and why</h2>
+
+    <ul class="stack-list">
+      <li><span class="stack-dot"></span><strong style="color:var(--ivory)">Next.js 14 App Router</strong> — same as Aurum. Use Context7 for current docs before scaffolding.</li>
+      <li><span class="stack-dot"></span><strong style="color:var(--ivory)">Tailwind CSS</strong> — utility-first, same setup as Aurum.</li>
+      <li><span class="stack-dot"></span><strong style="color:var(--ivory)">GSAP + ScrollTrigger</strong> — core animation engine. Confirmed working across all Aurum rounds.</li>
+      <li><span class="stack-dot"></span><strong style="color:var(--ivory)">Three.js</strong> — Hero particle network ONLY. Import via CDN. Use Context7 to fetch current docs before writing particle code.</li>
+      <li><span class="stack-dot"></span><strong style="color:var(--ivory)">D3.js</strong> — P&L chart SVG only. <code>import * as d3 from 'd3'</code></li>
+      <li><span class="stack-dot"></span><strong style="color:var(--ivory)">Splitting.js</strong> — headline character splits. CDN. Confirmed working in Aurum.</li>
+      <li><span class="stack-dot"></span><strong style="color:var(--ivory)">CountUp.js</strong> — stats counter animation. <code>npm i countup.js</code>. Simpler than a custom implementation.</li>
+      <li><span class="stack-dot"></span><strong style="color:var(--ivory)">Vanilla Tilt</strong> — strategy card 3D hover. Confirmed working in Aurum. <code>npm i vanilla-tilt</code></li>
+      <li><span class="stack-dot"></span><strong style="color:var(--ivory)">Lenis</strong> — smooth scroll momentum. Same as Aurum. <code>npm i @studio-freight/lenis</code></li>
+    </ul>
+
+    <div class="callout callout-amber">
+      <div class="callout-title">What is explicitly NOT being used</div>
+      <p>BabylonJS (no 3D model loading here, Three.js particles are enough). Any charting library beyond D3 (recharts, chart.js, etc. — D3 gives full control over the exact aesthetic). Any mapping library (leaflet, mapbox — the venue map is hand-coded SVG). Any animation library beyond GSAP (framer-motion, AOS, etc. — one engine only).</p>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- MCP WORKFLOW -->
+  <section id="mcp">
+    <div class="section-tag">09 — MCP Workflow</div>
+    <h2>Tool usage per section</h2>
+
+    <table>
+      <thead><tr><th>Phase</th><th>MCP Tool</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Phase 0 — Foundation</td><td>Context7</td><td>Fetch Next.js 14 App Router docs + Tailwind docs before scaffolding globals.css and layout.js</td></tr>
+        <tr><td>S03 Hero</td><td>Context7</td><td>Fetch Three.js r158+ docs before writing particle ShaderMaterial. Confirm Points + BufferGeometry API hasn't changed.</td></tr>
+        <tr><td>S05 Strategies</td><td>Stitch</td><td>Scaffold the 2×2 card grid base layout. Then add sparklines + Vanilla Tilt on top.</td></tr>
+        <tr><td>S06 Performance</td><td>Context7</td><td>Fetch D3.js current docs before writing the chart. D3 v6→v7 API changed significantly; don't build from memory.</td></tr>
+        <tr><td>S08 Contact</td><td>Stitch</td><td>Scaffold the form + layout. Then apply design tokens on top.</td></tr>
+        <tr><td>Every section</td><td>Playwright</td><td>Screenshot localhost:3000 at desktop + 390px mobile after each section. Report findings before moving on.</td></tr>
+        <tr><td>Every section</td><td>GitHub</td><td>Commit with descriptive message after Ralf Loop passes for that section. Never batch-commit multiple sections.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- RALF LOOP -->
+  <section id="ralfloop">
+    <div class="section-tag">10 — Quality Protocol</div>
+    <h2>Ralf Loop — per section, not per build</h2>
+
+    <p>After completing each section component: run Playwright → screenshot at desktop (1440px) and mobile (390px) → self-score 1–10 on all six dimensions → fix any score below 8.5 → re-score → repeat max 5 iterations → commit → move to next section.</p>
+
+    <table>
+      <thead><tr><th>Dimension</th><th>What to check</th><th>Pass threshold</th></tr></thead>
+      <tbody>
+        <tr><td>Visual beauty</td><td>Does it look like a real HFT firm's site, not a student template?</td><td>≥8.5</td></tr>
+        <tr><td>Data legibility</td><td>Can you read the order book / chart / latency figures instantly without squinting?</td><td>≥8.5</td></tr>
+        <tr><td>Animation performance</td><td>60fps on a mid-range laptop? No jank on the order book updates?</td><td>≥8.5</td></tr>
+        <tr><td>Mobile</td><td>Order book readable at 390px? Does the hero layout reflow correctly?</td><td>≥8.5</td></tr>
+        <tr><td>Reduced-motion</td><td>prefers-reduced-motion: all animations replaced with instant state. Nothing blinks or pulses.</td><td>≥8.5</td></tr>
+        <tr><td>Code cleanliness</td><td>No console errors. No unused imports. Components in components/sections/.</td><td>≥8.5</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-amber">
+      <div class="callout-title">The evidence rule — learned from Aurum</div>
+      <p>Never report a section complete without a screenshot showing the actual rendered state. "Looks good" or "clean console" without a screenshot attached is not a pass. Two rounds of Aurum were lost to this. Attach the Playwright screenshots to the report every time, even when nothing is wrong.</p>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- FIRST PROMPT -->
+  <section id="firstprompt">
+    <div class="section-tag">11 — First Prompt for Antigravity</div>
+    <h2>Copy this exactly as your opening message</h2>
+
+    <div class="prompt-block">
+      <p>You are building a landing page for <strong>Apex Capital</strong>, a fictional high-frequency trading firm. This is a portfolio showcase project for a CS student — the goal is to demonstrate range vs a luxury interior design site already in the portfolio.</p>
+      <p></p>
+      <p><strong>STACK:</strong> Next.js 14 App Router · Tailwind CSS · GSAP + ScrollTrigger · Three.js (hero only) · D3.js (chart only) · Lenis · Splitting.js · CountUp.js · Vanilla Tilt</p>
+      <p></p>
+      <p><strong>COLORS</strong> (use only these CSS vars):<br>
+      --void #040406 · --surface #08080E · --elevated #0F0F1A · --border #1A1A2E<br>
+      --signal #00D4FF · --amber #F59E0B · --green #10B981 · --red #EF4444<br>
+      --body #8892A4 · --mist #5C6478 · --ivory #E8ECF4</p>
+      <p></p>
+      <p><strong>FONTS:</strong> Space Grotesk 600–700 (headlines) · IBM Plex Mono 400–500 (all data, body, labels)</p>
+      <p></p>
+      <p><strong>CRITICAL RULE:</strong> Zero external 3D model loading. Every animation is fully generative (code only, no Sketchfab, no GLTF files). This is non-negotiable — it is the lesson from a prior project.</p>
+      <p></p>
+      <p><strong>PAGE SECTIONS (8):</strong> Preloader → Nav → Hero → Stats Bar → Strategies → Performance → Latency Visualizer → Contact</p>
+      <p></p>
+      <p><strong>SIGNATURE FEATURES — build in priority order:</strong></p>
+      <p>1. Hero order book simulation (pure JS setInterval, DOM updates every 80–200ms, bid/ask prices + sizes updating with Signal glow on changed rows). This is the #1 feature.</p>
+      <p>2. Three.js particle network hero background (~800 Points, ShaderMaterial, Signal color, particles connect with lines when within 120px). Use Context7 for current Three.js docs first.</p>
+      <p>3. D3.js P&L chart with GSAP clip-path reveal on scroll (line draws left to right on section enter).</p>
+      <p>4. SVG latency timeline with stroke-dashoffset draw animation + looping pulse dot.</p>
+      <p>5. Strategy card sparklines (Canvas 2D, 120×40px per card, random walk, redraws every 500ms).</p>
+      <p></p>
+      <p><strong>MCP USAGE:</strong> Context7 before any Three.js or D3 code. Stitch for Strategies grid, Contact form. Playwright screenshot after every section. GitHub commit after each Ralf Loop pass.</p>
+      <p></p>
+      <p><strong>RALF LOOP:</strong> After each section — Playwright screenshot at 1440px + 390px → score 1–10 on visual beauty, data legibility, animation performance, mobile, reduced-motion, code cleanliness → fix anything below 8.5 → commit → next section.</p>
+      <p></p>
+      <p><strong>START:</strong> scaffold globals.css with full design token system above, then build section by section in listed order, Ralf-Looping each one. First section: Preloader + Nav. Report Playwright screenshot before proceeding to Hero.</p>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- PERFORMANCE -->
+  <section id="performance">
+    <div class="section-tag">12 — Performance Targets</div>
+    <h2>An HFT site that loads slowly is an irony problem</h2>
+
+    <table>
+      <thead><tr><th>Metric</th><th>Target</th><th>How to hit it</th></tr></thead>
+      <tbody>
+        <tr><td>Lighthouse Performance (desktop)</td><td>≥90</td><td>Lazy-load D3 and Three.js — they're large bundles, not needed above the fold before interaction</td></tr>
+        <tr><td>Lighthouse Performance (mobile)</td><td>≥70</td><td>On mobile: Three.js particle count 200 (vs 800), disable line connections, disable Vanilla Tilt. Test explicitly.</td></tr>
+        <tr><td>Order book update FPS</td><td>60fps sustained</td><td>setInterval only mutates text content — no layout thrash. Measure with DevTools Performance tab. Budget: under 1ms per tick.</td></tr>
+        <tr><td>First Contentful Paint</td><td>&lt;1.2s</td><td>Preloader hides behind a CSS class, not a JS-rendered blank screen. Fonts load via next/font, not a CDN link.</td></tr>
+        <tr><td>Total bundle size</td><td>&lt;400KB gzipped</td><td>Three.js is ~580KB raw — import only needed modules (Points, ShaderMaterial, Scene, Camera, Renderer). D3 — import only d3-scale, d3-shape, d3-selection.</td></tr>
+        <tr><td>WebP images</td><td>100%</td><td>No PNG or JPG in production. This site has effectively zero raster images — every visual is generative (SVG, Canvas, Three.js). All WebP if any are ever added.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- BUILD ROADMAP -->
+  <section id="roadmap">
+    <div class="section-tag">13 — Build Sequence</div>
+    <h2>Order of operations for Antigravity</h2>
+
+    <table>
+      <thead><tr><th>Step</th><th>Task</th><th>Dependency</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>Scaffold globals.css (design tokens), layout.js (fonts), page.js (section imports skeleton)</td><td>None</td></tr>
+        <tr><td>1</td><td>Preloader.jsx + Nav.jsx · Ralf Loop · Commit</td><td>Step 0</td></tr>
+        <tr><td>2</td><td>Hero.jsx — order book simulation FIRST, then particle background · Ralf Loop · Commit</td><td>Context7 (Three.js docs)</td></tr>
+        <tr><td>3</td><td>Stats.jsx (CountUp counters + live latency flicker) · Ralf Loop · Commit</td><td>Step 2 complete</td></tr>
+        <tr><td>4</td><td>Strategies.jsx (Stitch scaffold → sparklines → Vanilla Tilt) · Ralf Loop · Commit</td><td>Stitch</td></tr>
+        <tr><td>5</td><td>Performance.jsx (Context7 D3 docs → chart → GSAP clip reveal → disclaimer) · Ralf Loop · Commit</td><td>Context7 (D3 docs)</td></tr>
+        <tr><td>6</td><td>Latency.jsx (SVG timeline → stroke-dashoffset → pulse dot → replay) · Ralf Loop · Commit</td><td>Step 5</td></tr>
+        <tr><td>7</td><td>Contact.jsx (Stitch form → design tokens → footer) · Ralf Loop · Commit</td><td>Stitch</td></tr>
+        <tr><td>8</td><td>Global polish: cursor, scroll progress bar, reduced-motion pass, mobile audit</td><td>All sections complete</td></tr>
+        <tr><td>9</td><td>Lighthouse audit → fix any score below target → final Playwright full-scroll recording</td><td>Step 8</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- PRE-LAUNCH CHECKLIST -->
+  <section id="checklist">
+    <div class="section-tag">14 — Pre-Launch Checklist</div>
+    <h2>Nothing ships until this is green</h2>
+
+    <ul class="checklist">
+      <li><span class="check-box"></span>Order book updates every 80–200ms with no visible jank</li>
+      <li><span class="check-box"></span>Latency figure fluctuates continuously on hero (not static after CountUp)</li>
+      <li><span class="check-box"></span>P&L chart line draws on scroll enter, not on page load</li>
+      <li><span class="check-box"></span>All 4 strategy card sparklines update independently</li>
+      <li><span class="check-box"></span>Latency replay button works and grays out after 5 replays</li>
+      <li><span class="check-box"></span>prefers-reduced-motion: zero animation, all final states shown immediately</li>
+      <li><span class="check-box"></span>Three.js particle count drops to 200 on mobile, line connections disabled</li>
+      <li><span class="check-box"></span>Custom cursor reverts to system cursor on touch devices</li>
+      <li><span class="check-box"></span>Disclaimer on Performance section is visible and legible</li>
+      <li><span class="check-box"></span>Zero console errors on full scroll-through</li>
+      <li><span class="check-box"></span>Lighthouse desktop ≥90, mobile ≥70</li>
+      <li><span class="check-box"></span>All text passes WCAG AA contrast (Signal on void: check this — it's borderline)</li>
+    </ul>
+  </section>
+
+  <div class="doc-footer">
+    <span>Apex Capital HFT Landing Page PRD · v1.1 · Trimmed Scope · Locked</span>
+    <span>Built for portfolio · Not a real trading firm · All data simulated</span>
+  </div>
+
+</main>
+</body>
+</html>
