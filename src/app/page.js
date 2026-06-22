@@ -8,6 +8,7 @@ import Stats from "@/components/sections/Stats";
 import Strategies from "@/components/sections/Strategies";
 import Performance from "@/components/sections/Performance";
 import Latency from "@/components/sections/Latency";
+import Contact from "@/components/sections/Contact";
 import useScrollReveal from "@/hooks/useScrollReveal";
 
 export default function Home() {
@@ -57,6 +58,7 @@ export default function Home() {
           <Strategies />
           <Performance />
           <Latency />
+          <Contact />
         </>
       )}
     </>
