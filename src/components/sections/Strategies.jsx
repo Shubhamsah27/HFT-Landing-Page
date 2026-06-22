@@ -41,10 +41,11 @@ function StrategyCard({ strategy }) {
 
   // Initialize Vanilla Tilt
   useEffect(() => {
+    const cardEl = cardRef.current;
     import("vanilla-tilt").then((module) => {
       const VanillaTilt = module.default;
-      if (cardRef.current) {
-        VanillaTilt.init(cardRef.current, {
+      if (cardEl) {
+        VanillaTilt.init(cardEl, {
           max: 8,
           speed: 400,
           glare: true,
@@ -54,8 +55,8 @@ function StrategyCard({ strategy }) {
     });
 
     return () => {
-      if (cardRef.current && cardRef.current.vanillaTilt) {
-        cardRef.current.vanillaTilt.destroy();
+      if (cardEl && cardEl.vanillaTilt) {
+        cardEl.vanillaTilt.destroy();
       }
     };
   }, []);

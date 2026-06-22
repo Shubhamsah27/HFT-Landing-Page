@@ -30,7 +30,7 @@ export default function Contact() {
               05 — GET IN TOUCH
             </div>
             <h2 className="font-display font-semibold text-2xl md:text-3xl text-[#F0F4FF] leading-tight mb-8 max-w-xl">
-              If you're reading this page, you're probably worth talking to.
+              {"If you're reading this page, you're probably worth talking to."}
             </h2>
 
             {submitted ? (

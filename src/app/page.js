@@ -9,6 +9,7 @@ import Strategies from "@/components/sections/Strategies";
 import Performance from "@/components/sections/Performance";
 import Latency from "@/components/sections/Latency";
 import Contact from "@/components/sections/Contact";
+import CustomCursor from "@/components/CustomCursor";
 import useScrollReveal from "@/hooks/useScrollReveal";
 
 export default function Home() {
@@ -48,6 +49,7 @@ export default function Home() {
 
   return (
     <>
+      <CustomCursor />
       {loading && <Preloader onComplete={() => setLoading(false)} />}
       
       {!loading && (
