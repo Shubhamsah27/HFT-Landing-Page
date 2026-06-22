@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# APEX CAPITAL — High-Frequency Trading Landing Page
 
-## Getting Started
+An ultra-performance, highly interactive landing page for **Apex Capital**—a leading High-Frequency Trading (HFT) firm. The page utilizes a state-of-the-art dark-themed "Signal & Void" design system built with Next.js, Tailwind CSS, Three.js, GSAP, and D3.js.
 
-First, run the development server:
+### 🌐 Live Deployment
+**Production Link:** [https://main.d1yuxj39z40zcr.amplifyapp.com/](https://main.d1yuxj39z40zcr.amplifyapp.com/)
 
+---
+
+## 🚀 Key Features
+
+1. **Global 3D Constellation Background**: 
+   - Powered by a performant, zero-garbage-collection Three.js particle constellation.
+   - Smooth mouse parallax and camera descent linked to scroll position.
+2. **Live Order Book Dashboard**:
+   - Real-time simulation of market bid/ask logs updating dynamically every 80-200ms with flashing glow cells.
+3. **Interactive Stats & Latency Metric**:
+   - Animated metrics showing custom ticker counters and fluctuating server latency.
+4. **Strategies 3D Tilt Grid**:
+   - Features 3D tilt hover effects (Vanilla Tilt) with live canvas sparkline loops drawing ticker performance.
+5. **D3.js Performance Chart**:
+   - An interactive returns graph with GSAP line-drawing transitions and mouse-over tooltips.
+6. **Timeline Visualizer**:
+   - SVG timeline path displaying order routing path steps (Equinix LD4 -> NY4 -> TY3) with interactive playback triggers.
+
+---
+
+## 🛠️ Stack & Technology
+
+- **Framework**: Next.js 14 (App Router)
+- **Styling**: Tailwind CSS
+- **3D Graphics**: Three.js
+- **Animations**: GSAP (GreenSock Animation Platform)
+- **Data Visualization**: D3.js
+- **Typography**: Google Fonts (Space Grotesk & Orbitron)
+
+---
+
+## 💻 Local Development
+
+### 1. Install Dependencies
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Run the Development Server
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Open [http://localhost:3000](http://localhost:3000) in your browser to see the local build.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+---
 
-## Learn More
+## 📦 Deployment on AWS Amplify
 
-To learn more about Next.js, take a look at the following resources:
+This application is deployed and hosted on **AWS Amplify** with automated CI/CD pipelines connected directly to the GitHub repository:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- **Repository**: [Shubhamsah27/HFT-Landing-Page](https://github.com/Shubhamsah27/HFT-Landing-Page)
+- **Automatic Builds**: Push changes to the `main` branch, and the build container will build and deploy the update in under 2 minutes.
