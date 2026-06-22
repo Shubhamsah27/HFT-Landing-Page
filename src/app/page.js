@@ -5,6 +5,7 @@ import Preloader from "@/components/sections/Preloader";
 import Nav from "@/components/sections/Nav";
 import Hero from "@/components/sections/Hero";
 import Stats from "@/components/sections/Stats";
+import Strategies from "@/components/sections/Strategies";
 import useScrollReveal from "@/hooks/useScrollReveal";
 
 export default function Home() {
@@ -51,6 +52,7 @@ export default function Home() {
           <Nav />
           <Hero />
           <Stats />
+          <Strategies />
         </>
       )}
     </>
