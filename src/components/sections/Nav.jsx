@@ -10,6 +10,7 @@ export default function Nav() {
   const navContainerRef = useRef(null);
 
   const links = [
+    { name: "DASHBOARD", href: "#dashboard" },
     { name: "STRATEGIES", href: "#strategies" },
     { name: "PERFORMANCE", href: "#performance" },
     { name: "LATENCY", href: "#latency" },

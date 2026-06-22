@@ -6,6 +6,7 @@ import Preloader from "@/components/sections/Preloader";
 import Nav from "@/components/sections/Nav";
 import Hero from "@/components/sections/Hero";
 import Stats from "@/components/sections/Stats";
+import Dashboard from "@/components/sections/Dashboard";
 import Strategies from "@/components/sections/Strategies";
 import Performance from "@/components/sections/Performance";
 import Latency from "@/components/sections/Latency";
@@ -33,6 +34,7 @@ export default function Home() {
           <Nav />
           <Hero />
           <Stats />
+          <Dashboard />
           <Strategies />
           <Performance />
           <Latency />
